@@ -1,0 +1,15 @@
+# Mise à jour nécessaire dans le fichier .env
+
+# Remplacez cette ligne:
+MAIL_FROM_ADDRESS=noreply@edumanager.com
+
+# Par cette ligne (utilisez votre vrai email ou un email de test):
+MAIL_FROM_ADDRESS=noreply@mailtrap.io
+
+# OU utilisez votre propre email:
+MAIL_FROM_ADDRESS=philippecoderpro@gmail.com
+
+# Après la modification:
+# 1. Sauvegardez le fichier .env
+# 2. Exécutez: php artisan config:clear
+# 3. Retestez: php artisan test:email philippecoderpro@gmail.com

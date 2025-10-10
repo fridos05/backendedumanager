@@ -15,6 +15,7 @@ class Enseignant extends Model
 	'prenom',
     'nom_famille',
     'courriel',
+    'telephone',
     'mode_paiement',
     'salaire'
     ];

@@ -19,20 +19,29 @@ class AssociationController extends Controller
         }
 
         $validated = $request->validate([
-            'enseignant_id' => 'required',
-            'eleve_id' => 'required',
-            'temoin_id'   => 'nullable'
+            'enseignant_id' => 'required|integer',
+            'eleves' => 'required|array',
+            'eleves.*' => 'required|integer',
+            'temoin_id' => 'nullable|integer'
         ]);
 
-        $associations = EnseignantEleveTemoin::firstOrCreate([
-            'enseignant_id' =>$validated['enseignant_id'] ,
-            'eleve_id'  => $validated['eleve_id'],
-            'temoin_id'   => $validated['temoin_id'],
-        ]);
+        $associations = [];
+        
+        // Créer une association pour chaque élève
+        foreach ($validated['eleves'] as $eleveId) {
+            $association = EnseignantEleveTemoin::firstOrCreate([
+                'enseignant_id' => $validated['enseignant_id'],
+                'eleve_id' => $eleveId,
+                'temoin_id' => $validated['temoin_id'] ?? null,
+            ]);
+            
+            $associations[] = $association;
+        }
 
         return response()->json([
-            'message' => 'Association enregistrée avec succès',
-            'association' => $associations
+            'message' => 'Associations créées avec succès',
+            'associations' => $associations,
+            'count' => count($associations)
         ], 201);
     }
-    }
+}

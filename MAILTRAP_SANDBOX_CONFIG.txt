@@ -1,0 +1,33 @@
+# Configuration Mailtrap SANDBOX (Email Testing) pour EduManager
+# 
+# IMPORTANT: Vous utilisez actuellement les identifiants de "Mailtrap Live"
+# Pour les TESTS, vous devez utiliser "Mailtrap Email Testing" (Sandbox)
+#
+# Comment obtenir les bons identifiants:
+# 1. Allez sur https://mailtrap.io
+# 2. Cliquez sur "Email Testing" (pas "Email Sending")
+# 3. Cliquez sur "Inboxes"
+# 4. Sélectionnez "My Inbox"
+# 5. Cliquez sur "Show Credentials"
+# 6. Copiez les identifiants SMTP ci-dessous
+
+# Exemple de configuration pour Email Testing (Sandbox):
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=VOTRE_USERNAME_SANDBOX
+MAIL_PASSWORD=VOTRE_PASSWORD_SANDBOX
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=noreply@example.com
+MAIL_FROM_NAME="EduManager"
+
+# Note: Avec Email Testing (Sandbox):
+# - Tous les emails sont capturés par Mailtrap
+# - Aucun email n'est réellement envoyé
+# - Vous pouvez utiliser N'IMPORTE QUEL email comme FROM
+# - Vous pouvez envoyer à N'IMPORTE QUEL email (il sera capturé)
+# - Parfait pour les tests !
+
+# Après avoir mis à jour le .env:
+# php artisan config:clear
+# php artisan test:email philippecoderpro@gmail.com

@@ -70,7 +70,17 @@ Route::middleware('auth:sanctum')->get('/mes-eleves', [EnseignantController::cla
 Route::middleware('auth:sanctum')->get('/emplois-eleve', [SeanceController::class, 'indexEleve']);
 Route::middleware('auth:sanctum')->get('/emplois-temoin', [SeanceController::class, 'indexTemoin']);
 Route::middleware('auth:sanctum')->get('/emplois-parent', [SeanceController::class, 'indexParent']);
+Route::middleware('auth:sanctum')->get('/emplois-enseignant', [SeanceController::class, 'indexEnseignant']);
+Route::middleware('auth:sanctum')->post('/seances/enseignant', [SeanceController::class, 'storeByEnseignant']);
+Route::middleware('auth:sanctum')->get('/seances/en-attente', [SeanceController::class, 'seancesEnAttente']);
+Route::middleware('auth:sanctum')->post('/seances/{id}/valider', [SeanceController::class, 'validerParParent']);
+Route::middleware('auth:sanctum')->post('/seances/{id}/refuser', [SeanceController::class, 'refuserParParent']);
+Route::middleware('auth:sanctum')->get('/seances/temoin/a-valider', [SeanceController::class, 'seancesAValiderTemoin']);
+Route::middleware('auth:sanctum')->post('/seances/{id}/valider-temoin', [SeanceController::class, 'validerParTemoin']);
+Route::middleware('auth:sanctum')->put('/seances/{id}/reprogrammer', [SeanceController::class, 'reprogrammer']);
 Route::middleware('auth:sanctum')->group(function() {
     Route::get('/mes-rapports', [RapportController::class, 'mesRapports']);
     Route::delete('/rapports/{id}', [RapportController::class, 'supprimerRapport']);
+    Route::post('/seances/{id}/rapport', [RapportController::class, 'creerRapportSeance']);
+    Route::get('/rapports/valides', [RapportController::class, 'rapportsValides']);
 });

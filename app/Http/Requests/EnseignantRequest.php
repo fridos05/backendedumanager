@@ -26,9 +26,10 @@ class EnseignantRequest extends FormRequest
         return [
            'prenom'=>"required",	
             'nom_famille'=>"required",
-            'courriel'=>"required",
+            'courriel'=>"required|email",
+            'telephone'=>"nullable|string",
             'mode_paiement'=>"required",
-            'salaire'=>"required|min:100|integer"	
+            'salaire'=>"required|integer|min:0"	
         ];
     }
 public function message(){

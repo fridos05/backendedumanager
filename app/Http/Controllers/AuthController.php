@@ -56,7 +56,7 @@ public function login(Request $request)
         'mot_de_passe' => 'required',
         'role' => 'required|in:parent,eleve,temoin,enseignant'
     ]);
-
+\Log::info($request->all());
     $role = $request->role;
     $user = null;
     $userInfo = null;

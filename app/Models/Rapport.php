@@ -10,16 +10,16 @@ use Laravel\Sanctum\HasApiTokens;
 class Rapport extends Model
 {
     use HasFactory,HasApiTokens;
-    protected $table="rapport";
+    protected $table="rapports";
+    protected $primaryKey = 'id';
+    
     protected $fillable = [
         'id_enseignant',
         'id_parent',
-        'date_rapport',
+        'date',
         'heure_debut',
         'heure_fin',
         'contenu',
     ];
-
-    protected $guarded=['id_rapport'];
         
 }

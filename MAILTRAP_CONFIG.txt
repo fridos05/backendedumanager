@@ -1,0 +1,21 @@
+# Configuration Mailtrap pour EduManager
+# Copiez ces lignes dans votre fichier .env
+
+MAIL_MAILER=smtp
+MAIL_HOST=live.smtp.mailtrap.io
+MAIL_PORT=587
+MAIL_USERNAME=api
+MAIL_PASSWORD=7c4293a551888c2cae7dd3c2b0021827
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=noreply@edumanager.com
+MAIL_FROM_NAME="EduManager"
+
+# Instructions:
+# 1. Ouvrez le fichier .env à la racine du projet backend
+# 2. Cherchez les lignes commençant par MAIL_
+# 3. Remplacez-les par les lignes ci-dessus
+# 4. Sauvegardez le fichier
+# 5. Redémarrez le serveur Laravel avec:
+#    php artisan config:clear
+#    php artisan cache:clear
+#    php artisan serve --host=10.194.231.104 --port=8000

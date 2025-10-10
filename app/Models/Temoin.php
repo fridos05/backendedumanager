@@ -12,7 +12,8 @@ class Temoin extends Model
     protected $fillable=[
         'nom',
         'prenom',
-        'courriel'
+        'courriel',
+        'telephone'
     ];
 
     public function parenttemoin(){

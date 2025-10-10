@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use App\Http\Requests\EnseignantRequest;
 use App\Models\Enseignant;
 use App\Models\ParentEnseignant;
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\PasswordCreatedMail;
 
 class EnseignantController extends Controller
 {
@@ -15,14 +18,17 @@ class EnseignantController extends Controller
     public function index(){
 
         $user=request()->user();
+        
+        // Récupérer l'ID parent depuis la table inscription ou users
+        $parentId = $user->id_parent ?? $user->id;
 
-        $enseignants=ParentEnseignant::with(['enseignant','parent'])->where('id_parent',$user->id)->get()->map( function($item){
-            $item->associations = $item->enseignant->associations()->with(['eleve','temoin'])->get();
+        $enseignants=ParentEnseignant::with(['enseignant','parent'])->where('id_parent',$parentId)->get()->map( function($item){
+            if ($item->enseignant) {
+                $item->associations = $item->enseignant->associations()->with(['eleve','temoin'])->get();
+            }
             return $item;
         });
-        // $enseignants=ParentEnseignant::with(['enseignant','parent','enseignant.associations.eleve','enseignant.associations.temoin'])->where('id_parent',$user->id)->get()->map( function($item){
-        //     return $item->enseignant;
-        // });
+        
         return response()->json($enseignants);
     }
 
@@ -95,12 +101,44 @@ public function mesEleves(Request $request)
 
         $enseignant = Enseignant::create($validate);
 
+        // Générer un mot de passe basé sur le nom + 4 chiffres aléatoires
+        $nomFamille = strtolower($validate['nom_famille']);
+        $randomNumbers = rand(1000, 9999);
+        $generatedPassword = $nomFamille . $randomNumbers;
+
+        // Créer l'utilisateur dans la table users pour permettre la connexion
+        User::create([
+            'name' => $enseignant->prenom . ' ' . $enseignant->nom_famille,
+            'email' => $enseignant->courriel,
+            'password' => Hash::make($generatedPassword),
+            'id_enseignant' => $enseignant->id,
+        ]);
+
         ParentEnseignant::create([
             'id_parent'=>request()->user()->id,
             'id_enseignant'=>$enseignant->id,
-            'mot_de_passe' => Hash::make('password'),
+            'mot_de_passe' => Hash::make($generatedPassword),
         ]);
-        return response()->json('Enrégistrement effectué avec succes');
+        
+        // Envoyer l'email avec les identifiants
+        try {
+            $userName = $enseignant->prenom . ' ' . $enseignant->nom_famille;
+            Mail::to($enseignant->courriel)->send(
+                new PasswordCreatedMail($userName, $enseignant->courriel, $generatedPassword, 'enseignant')
+            );
+            $emailSent = true;
+        } catch (\Exception $e) {
+            $emailSent = false;
+            \Log::error('Erreur envoi email enseignant: ' . $e->getMessage());
+        }
+        
+        return response()->json([
+            'message' => 'Enseignant créé avec succès',
+            'enseignant' => $enseignant,
+            'password' => $generatedPassword,
+            'email' => $enseignant->courriel,
+            'email_sent' => $emailSent
+        ]);
 
     }
     public function getStats()

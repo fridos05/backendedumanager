@@ -13,11 +13,12 @@ class Eleve extends Model
         'nom_famille',
         'prenom',
         'courriel',
+        'telephone',
         'niveau_id'
     ];
 
     public function parenteleve(){
-            return $this->hasMany(ParentEleve::class,'eleve');
+            return $this->hasMany(ParentEleve::class,'id_eleve');
         }
     public function niveau(){
         return $this->belongsTo(Niveau::class);
